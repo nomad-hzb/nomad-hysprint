@@ -27,6 +27,7 @@ import pandas as pd
 from baseclasses.helper.solar_cell_batch_mapping import (
     get_reference,
     map_annealing_class,
+    map_anti_sticking,
     map_atomic_layer_deposition,
     map_basic_sample,
     map_batch,
@@ -34,8 +35,10 @@ from baseclasses.helper.solar_cell_batch_mapping import (
     map_cleaning,
     map_evaporation,
     map_generic,
+    map_hot_embossing,
     map_inkjet_printing,
     map_laser_scribing,
+    map_nano_imprint,
     map_screen_printing,
     map_sdc,
     map_spin_coating,
@@ -52,12 +55,15 @@ from nomad.parsing import MatchingParser
 from nomad_hysprint.parsers.file_parser.ink_recycling_mappers import map_ink_recycling
 from nomad_hysprint.schema_packages.hysprint_package import (
     HySprint_Annealing,
+    HySprint_AntiSticking,
     HySprint_Batch,
     HySprint_BladeCoating,
     HySprint_Cleaning,
     HySprint_Evaporation,
+    HySprint_HotEmbossing,
     HySprint_Inkjet_Printing,
     HySprint_LaserScribing,
+    HySprint_NanoImprint,
     HySprint_Process,
     HySprint_Sample,
     HySprint_ScreenPrinting,
@@ -83,6 +89,18 @@ RECIPE_COLUMN = 'Snapshot process'
 
 class RawHySprintExperiment(EntryData):
     processed_archive = Quantity(type=Entity, shape=['*'])
+
+
+def map_patterning_step(col, i, j, lab_ids, row, upload_id):  # noqa: PLR0913, PLR0917
+    """Nano-imprint, anti-sticking or hot embossing (PVcomB patterning), if `col` is one."""
+    name = col.lower()
+    if 'nano' in name and 'imprint' in name:
+        return [map_nano_imprint(i, j, lab_ids, row, upload_id, HySprint_NanoImprint)]
+    if 'anti' in name and 'sticking' in name:
+        return [map_anti_sticking(i, j, lab_ids, row, upload_id, HySprint_AntiSticking)]
+    if 'hot' in name and 'embossing' in name:
+        return [map_hot_embossing(i, j, lab_ids, row, upload_id, HySprint_HotEmbossing)]
+    return []
 
 
 def map_generic_parameters(process, data):
@@ -207,6 +225,10 @@ class HySprintExperimentParser(MatchingParser):
 
                 if 'laser' in col.lower() and 'scribing' in col.lower():
                     archives.append(map_laser_scribing(i, j, lab_ids, row, upload_id, HySprint_LaserScribing))
+
+                # Patterning steps have no 'Material name' column, so they are mapped
+                # before the check below.
+                archives.extend(map_patterning_step(col, i, j, lab_ids, row, upload_id))
 
                 if 'ink' in col.lower() and 'recycling' in col.lower():
                     archives.append(

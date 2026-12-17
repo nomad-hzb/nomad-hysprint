@@ -59,6 +59,9 @@ MAPPERS = {
     'ALD': ['map_atomic_layer_deposition'],
     'Annealing': ['map_annealing_class'],
     'Laser Scribing': ['map_laser_scribing'],
+    'Nano-Imprint': ['map_nano_imprint'],
+    'Anti-Sticking': ['map_anti_sticking'],
+    'Hot Embossing': ['map_hot_embossing'],
     'Ink Recycling': ['map_ink_recycling'],
     'Generic Process': ['map_generic'],
     EXPERIMENT_INFO: ['map_basic_sample', 'map_substrate'],
@@ -90,7 +93,7 @@ PARSER_OWNED = {
     'Variation',
     'Architecture',
 }
-READERS = {'get_value', 'get_bool_value', 'get_datetime'}
+READERS = {'get_value', 'get_bool_value', 'get_datetime', 'get_duration', 'get_text_id', 'get_whole_number'}
 # map_solutions derives these prefixes from columns like 'Solvent 1 name'
 PREFIX_VARIABLES = {'solvent': 'Solvent {n}', 'solute': 'Solute {n}', 'additive': 'Additive {n}'}
 TEMPLATE_COUNTS = dict(solvents=3, solutes=3, materials=3, precursors=3)

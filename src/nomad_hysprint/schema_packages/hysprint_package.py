@@ -44,8 +44,11 @@ from baseclasses.experimental_plan import ExperimentalPlan
 from baseclasses.helper.add_solar_cell import add_band_gap
 from baseclasses.helper.utilities import convert_datetime, create_archive, get_encoding, set_sample_reference
 from baseclasses.material_processes_misc import (
+    AntiSticking,
     Cleaning,
+    HotEmbossing,
     LaserScribing,
+    NanoImprint,
     PlasmaCleaning,
     SolutionCleaning,
     Storage,
@@ -899,6 +902,59 @@ class HySprint_LaserScribing(LaserScribing, EntryData):
         a_eln=dict(
             hide=['lab_id', 'users', 'end_time', 'steps', 'instruments', 'results'],
             properties=dict(order=['name', 'location', 'present', 'datetime', 'batch', 'samples']),
+        )
+    )
+
+
+# %% ## Patterning (PVcomB): nano-imprint, anti-sticking, hot embossing
+class HySprint_NanoImprint(NanoImprint, EntryData):
+    m_def = Section(
+        a_eln=dict(
+            hide=['lab_id', 'users', 'end_time', 'steps', 'instruments', 'results'],
+            properties=dict(
+                order=[
+                    'name',
+                    'location',
+                    'present',
+                    'datetime',
+                    'batch',
+                    'samples',
+                    'texture_id',
+                    'textured_glass_id',
+                    'is_resist',
+                ]
+            ),
+        )
+    )
+
+
+class HySprint_AntiSticking(AntiSticking, EntryData):
+    m_def = Section(
+        a_eln=dict(
+            hide=['lab_id', 'users', 'end_time', 'steps', 'instruments', 'results'],
+            properties=dict(order=['name', 'location', 'present', 'datetime', 'batch', 'samples']),
+        )
+    )
+
+
+class HySprint_HotEmbossing(HotEmbossing, EntryData):
+    m_def = Section(
+        a_eln=dict(
+            hide=['lab_id', 'users', 'end_time', 'steps', 'instruments', 'results'],
+            properties=dict(
+                order=[
+                    'name',
+                    'location',
+                    'present',
+                    'datetime',
+                    'batch',
+                    'samples',
+                    'foil_id',
+                    'mold_id',
+                    'texture_id',
+                    'mold_usage_count',
+                ]
+            ),
         )
     )
 
